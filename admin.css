@@ -8,6 +8,8 @@ body{
     color: white;
     height: 100vh;
     padding: 15px;
+    top: 0;
+    left: 0;
 }
 #main{
     flex: 1;

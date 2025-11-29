@@ -21,7 +21,7 @@ function addFleet(){
     document.getElementById("reg").value="";
     document.getElementById("category").value="";
     document.getElementById("driver").value="";
-    document.getElementById("avail").value="Available";
+    document.getElementById("avail").value="available";
 }
 
 function render(arr){
@@ -53,7 +53,7 @@ function updateDriver(i){
     render(data);
 }
 function changeAvail(i){
-    data[i].avail=data[i].avail==="Available"?"Unavailable":"Available";
+    data[i].avail=data[i].avail==="available"?"unavailable":"available";
     render(data);
 }
 function deleteVehicle(i){
@@ -67,7 +67,7 @@ function applyfilter(){
     let avail=document.getElementById("filterAvail").value;
     let filtered=data.filter(item=>{
         let matchCat=(cat==="All") || (item.category===cat);
-        let matchAvail=avail==="All" || (avail=="Available" && item.avail===true) || (avail=="Unavailable" && item.avail===false)  ;
+        let matchAvail=avail==="All" || (item.avail===avail);
     return matchAvail && matchCat;
     })
     render(filtered);
