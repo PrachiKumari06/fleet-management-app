@@ -3,7 +3,7 @@ function addFleet(){
     let reg=document.getElementById("reg").value;
     let category=document.getElementById("category").value;
     let driver=document.getElementById("driver").value;
-    let avail=document.getElementById("avail").value;
+    let avail=document.getElementById("avail").value.trim();
 
     if(!reg || !category || !driver){
         alert("All Fields Required!");
@@ -64,7 +64,7 @@ function deleteVehicle(i){
 }
 function applyfilter(){
     let cat=document.getElementById("filterCategory").value;
-    let avail=document.getElementById("filterAvail").value;
+    let avail=document.getElementById("filterAvail").value.trim();
     let filtered=data.filter(item=>{
         let matchCat=(cat==="All") || (item.category===cat);
         let matchAvail=avail==="All" || (item.avail===avail);
